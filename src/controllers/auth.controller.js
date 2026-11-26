@@ -1,6 +1,7 @@
  const userModel = require("../models/user.model")
 const bcrypt = require("bcryptjs")
-
+const jwt = require("jsonwebtoken")
+const tokenBlacklistModel = require("../models/blacklist.model")
 /**
  * @name registerUserController
  * @description register a new user, expects username, email and password in the request body
@@ -20,15 +21,85 @@ async function registerUserController(req, res) {
 $or: [{username}, {email} ]
 })
 
+
 if(isUsrerAlreadyExists ) {
     return res.status(400).json({
         message: "Account already exists with this email addresss or username"
     })
 }
+const hash = await  bcrypt.hash(password,5)
+const user = await userModel.create({
+    username,
+    email,
+    password: hash
+
+})
+const token = jwt.sign(
+    {
+    id: user._id, username: user.username
+},
+process.env.JWT_SECRET,
+{expiresIn: "1d"}
+
+)
+res.cookie("token",token)
+res.status(201).json({
+    message: "User registered successfully",
+    user:{
+        id: user._id,
+        username: user.username,
+        email: user.email
+    }
+})
+}
+
+/**
+ * @name loginUserController
+ * @description login a user, expects email and password in the request body
+ * @acess Public
+ */
+
+async function loginUserController (req,res ) {
+const {email,password} = req.body
+const user = await userModel.findOne({email})
+
+if (!user) {
+    return res.status(409).json({
+        message: "Invalid email or password"
+    })
+}
+const isPasswordValid = await bcrypt.compare(password, user.password)
+if(!isPasswordValid) {
+ return res.status(409).json({
+        message: "Invalid email or password"
+    })
+}
+const token = jwt.sign(
+    {
+    id: user._id, username: user.username
+},
+process.env.JWT_SECRET,
+{expiresIn: "1d"}
+
+)
+res.cookie("token",token)
+res.status(200).json({
+    message: "User loggedIN successfully",
+    user:{
+        id: user._id,
+        username: user.username,
+        email: user.emai
+}   
+    })
+}
+
+async function logoutUserController(req,res) {
+    const token = req.cookies.token
+    if(token){
+await tokenBlacklistModel.create({token})
+    }
+    res.clearCookie("token")
 }
 
 
-
-
-
-module.exports = {registerUserController}
+module.exports = {registerUserController, loginUserController } 

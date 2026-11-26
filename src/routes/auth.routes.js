@@ -1,6 +1,6 @@
 const express = require("express")
 const authController = require("../controllers/auth.controller")
-const authRoutes = express.Router();
+const router = express.Router();
 
 /**
  * @route POST /api/auth/register
@@ -8,6 +8,21 @@ const authRoutes = express.Router();
  * @access Public
  */
 
-authRoutes.post("/register" , authController.registerUserController)
+router.post("/register" , authController.registerUserController)
 
-module.exports = authRoutes
+/**
+ * @route POST /api/auth/login
+ * @description login user with email and password
+ * @access Public
+ */ 
+
+router.post("/login", authController.loginUserController )
+/**
+ * @route GET /api/auth/logout
+ * descreption clearr token from user cookie and add token in the blacklist
+ * @access public
+ */
+
+
+router.get("/logout", )
+module.exports = router
