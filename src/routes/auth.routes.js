@@ -22,7 +22,7 @@ router.post("/login", authController.loginUserController )
  * descreption clearr token from user cookie and add token in the blacklist
  * @access public
  */
-
+router.get("/logout", authController.logoutUserController )
 
 router.get("/logout", )
 module.exports = router
