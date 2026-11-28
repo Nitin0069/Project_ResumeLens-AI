@@ -2,6 +2,8 @@
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const tokenBlacklistModel = require("../models/blacklist.model")
+const authMiddleare = require("../middlewares/auth.middleware")
+
 /**
  * @name registerUserController
  * @description register a new user, expects username, email and password in the request body
@@ -27,16 +29,17 @@ if(isUsrerAlreadyExists ) {
         message: "Account already exists with this email addresss or username"
     })
 }
-const hash = await  bcrypt.hash(password,5)
+const hash = await bcrypt.hash(password,5)
 const user = await userModel.create({
     username,
     email,
-    password: hash
+    password: hash 
 
 })
 const token = jwt.sign(
     {
-    id: user._id, username: user.username
+    id: user._id,
+     username: user.username
 },
 process.env.JWT_SECRET,
 {expiresIn: "1d"}
@@ -94,7 +97,11 @@ res.status(200).json({
 }
 
 
-
+/**
+ * @name logoutUserController
+ * @description clear token from user cookie and add the token in blacklist
+ * @access public
+ */
 async function logoutUserController(req,res) {
     const token = req.cookies.token
 
@@ -110,4 +117,21 @@ async function logoutUserController(req,res) {
 
 }
 
-module.exports = {registerUserController, loginUserController, logoutUserController } 
+/**
+ * @name getMeController
+ * @description GET THE CURREMT LOGGED IN USER DETAILS
+ */
+async function getMeController(req,res) {
+const user = await userModel.findById(req.user.id)
+res.status(200).json({
+    message: "User details fetched successfully",
+    user: {
+id: user._id,
+username: user.username,
+email: user.email,
+    message: user.username
+    }
+})
+}
+
+module.exports = {registerUserController, loginUserController, logoutUserController, getMeController } 
