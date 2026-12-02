@@ -96,7 +96,7 @@ const preparationPlanSchema = new mongoose.Schema(
             type: String,
             required: [true, "Focus is required"]
         },
-        task: {
+        tasks: {
             type: String,
             required: [true, "Task is required"]
         }
@@ -143,11 +143,17 @@ const interviewReportSchema = new mongoose.Schema(
         preparationPlan: {
             type: [preparationPlanSchema],
             default: []
-        }
+        },
+            user: {
+type: mongoose.Schema.Types.ObjectId,
+ref: "user"
+            }
     },
     {
         timestamps: true
-    }
+    },
+
+    
 );
 
 const interviewReportModel = mongoose.model(

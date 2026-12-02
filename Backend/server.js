@@ -1,13 +1,15 @@
-require("dotenv").config()
-const app = require("./src/app")
-const connectDb = require("./src/config/database")
-const invokeGeminiAi = require("./src/services/ai.service")
-const generateInterviewReport = require("./src/services/ai.service")
-const {resume,selfDescription,jobDescription} = require("./src/services/temp")
+require("dotenv").config();
+const app = require("./src/app");
+const connectDb = require("./src/config/database");
+const generateInterviewReport = require("./src/services/ai.service");
+const { resume, selfDescription, jobDescription } = require("./src/services/temp");
 
-connectDb()
+connectDb();
 
-generateInterviewReport({resume,selfDescription,jobDescription})
+generateInterviewReport({ resume, selfDescription, jobDescription })
+  .then((report) => console.log(report))
+  .catch((err) => console.error(err));
+
 app.listen(process.env.PORT, () => {
-    console.log("server sucessfully run on 3003", )
-})
+  console.log("server successfully run on", process.env.PORT);
+});
