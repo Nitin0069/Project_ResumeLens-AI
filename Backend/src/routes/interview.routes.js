@@ -11,7 +11,7 @@ const upload = require("../middlewares/file.middleware")
  * @access private
  */
 
-interviewRouter.post("/", authMiddleware.authUser, upload.single("resume") interviewController.generateInterViewReportController)
+interviewRouter.post("/", authMiddleware.authUser, upload.single("resume"),  interviewController.generateInterViewReportController)
 
 
-module.exports = interviewRouter
+module.exports = interviewRouter 

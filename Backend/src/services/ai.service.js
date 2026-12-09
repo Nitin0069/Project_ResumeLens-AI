@@ -40,7 +40,7 @@ Generate the report strictly according to the provided JSON schema.
 
 Resume:
 ${resume}
-
+ 
 Self Description:
 ${selfDescription}
 
