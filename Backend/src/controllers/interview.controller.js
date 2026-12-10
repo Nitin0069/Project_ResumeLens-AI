@@ -20,7 +20,7 @@ const interviewReport = await interviewReportModel.create({
     resume: resumeContent,
     selfDescription,
     jobDescription,
-    ...interviewReportByAi
+    ...interviewReportByAi 
 })
 res.status(201).json({
     message: "Interview report generated successfully",
