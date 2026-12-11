@@ -29,7 +29,9 @@ const interviewReportSchema = z.object({
     day: z.number().describe("Day number, starting from 1"),
     focus: z.string().describe("Main focus of this day"),
     tasks: z.array(z.string()).describe("Tasks to do on this day"),
+
   })),
+  title: z.string().describe("The title of the job for which the interview report is generated")
 });
 
 async function generateInterviewReport({ resume, selfDescription, jobDescription }) {

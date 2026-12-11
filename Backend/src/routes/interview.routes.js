@@ -13,5 +13,11 @@ const upload = require("../middlewares/file.middleware")
 
 interviewRouter.post("/", authMiddleware.authUser, upload.single("resume"),  interviewController.generateInterViewReportController)
 
+// agar hme koi specific report chaiye vo bhi mil jaye get report by id se
+
+interviewRouter.get("/reports/:interviewId" authMiddleware.authUser, interviewController.getInterviewReportByIdController)
+
+
+interviewRouter.get("/" authMiddleware.authUser, interviewController.getAllInterviewReportsController)
 
 module.exports = interviewRouter 

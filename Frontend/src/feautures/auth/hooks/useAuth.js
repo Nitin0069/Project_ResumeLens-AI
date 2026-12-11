@@ -49,20 +49,26 @@ export const useAuth = () => {
         }
     };
 
-    useEffect(() => {
-        const getAndSetUser = async () => {
-            try {
-                const data = await getMe();
-                setUser(data.user);
-            } catch (err) {
-                setUser(null);
-            } finally {
-                setLoading(false);
-            }
-        };
+   useEffect(() => {
 
-        getAndSetUser();
-    }, []);
+    const getAndSetUser = async () => {
+
+        try {
+            const data = await getMe();
+            setUser(data.user);
+
+        } catch (err) {
+            setUser(null);
+
+        } finally {
+            setLoading(false);
+        }
+
+    };
+
+    getAndSetUser();
+
+}, []);
 
     return {
         user,
