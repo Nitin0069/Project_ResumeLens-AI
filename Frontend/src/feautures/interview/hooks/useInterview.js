@@ -20,10 +20,13 @@ const generateReport = async ({jobDescription, selfDescription, resumeFile}) => 
     } finally {
         setLoading(false)
     }
+    return response.interviewReport
 }
 
 const getReportById = async (interviewId) => {
     setLoading(true)
+        let response = null
+
     try {
         const response = await getInterviewReportById(interviewId)
         setReport(response.interviewReport)
@@ -32,10 +35,14 @@ const getReportById = async (interviewId) => {
     } finally {
         setLoading(false)
     }
+        return response.interviewReports
+
 }
 
 const getReports = async () => {
     setLoading(true)
+        let response = null
+
     try {
         const response = await getAllInterviewReports()
         setReports(response.interviewReports)
@@ -44,6 +51,7 @@ const getReports = async () => {
     } finally {
         setLoading(false)
     }
+    return response.interviewReports
 }
 
 return {loading, report, generateReport, getReportById, getRepoers}
