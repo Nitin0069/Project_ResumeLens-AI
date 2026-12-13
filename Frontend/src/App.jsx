@@ -2,8 +2,7 @@ import "./style.scss"
 import { RouterProvider } from "react-router"
 import {router} from "./app.routes.jsx"
 import { AuthProvider } from "./feautures/auth/services/auth.context.jsx"
-import { InterviewProvider } from "./feautures/interview/context>jsx"
-
+import { InterviewProvider } from "./interview.context.jsx";
 function App() {
  
   return (

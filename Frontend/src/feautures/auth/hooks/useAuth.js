@@ -49,26 +49,23 @@ export const useAuth = () => {
         }
     };
 
-   useEffect(() => {
 
+useEffect(() => {
     const getAndSetUser = async () => {
-
         try {
-            const data = await getMe();
-            setUser(data.user);
-
-        } catch (err) {
-            setUser(null);
-
-        } finally {
-            setLoading(false);
+            const response = await getMe();
+            setUser(response.user);
+        } catch (error) {
+            if (error.response?.status === 401) {
+                setUser(null);
+            } else {
+                console.error("Failed to fetch user:", error);
+            }
         }
-
     };
 
     getAndSetUser();
-
-}, []);
+}, [setUser]);
 
     return {
         user,

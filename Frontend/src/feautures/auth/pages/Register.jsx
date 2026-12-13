@@ -4,9 +4,9 @@ import { useAuth } from "../hooks/useAuth";
 
 const Register = () => {
 const navigate = useNavigate( ) 
-const [username,setUsername] = useState[""]
-const [email,setEmail] = useState[""]
-const [password,setPassword] = useState[""]
+const [username,setUsername] = useState("")
+const [email,setEmail] = useState("")
+const [password,setPassword] = useState("")
 
 
   const  handleSubmit = async (e) => {

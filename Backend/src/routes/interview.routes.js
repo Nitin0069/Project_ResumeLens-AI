@@ -15,9 +15,9 @@ interviewRouter.post("/", authMiddleware.authUser, upload.single("resume"),  int
 
 // agar hme koi specific report chaiye vo bhi mil jaye get report by id se
 
-interviewRouter.get("/reports/:interviewId" authMiddleware.authUser, interviewController.getInterviewReportByIdController)
+interviewRouter.get("/reports/:interviewId", authMiddleware.authUser, interviewController.getInterviewReportByIdController)
 
 
-interviewRouter.get("/" authMiddleware.authUser, interviewController.getAllInterviewReportsController)
+interviewRouter.get("/",  authMiddleware.authUser, interviewController.getAllInterviewReportsController)
 
 module.exports = interviewRouter 

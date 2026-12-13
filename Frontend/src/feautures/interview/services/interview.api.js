@@ -17,7 +17,7 @@ export const generateInterviewReport = async ({  jobDescription, selfDescription
 };
 
 export const getInterviewReportById = async (interviewId) => {
-  const response = await api.get(`/api/interview/report/${interviewId}`);
+  const response = await api.get(`/api/interview/reports/${interviewId}`);
   return response.data;
 };
 

@@ -91,7 +91,7 @@ res.status(200).json({
     user:{
         id: user._id,
         username: user.username,
-        email: user.emai
+        email: user.email
 }   
     })
 }

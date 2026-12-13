@@ -148,10 +148,10 @@ const interviewReportSchema = new mongoose.Schema(
 type: mongoose.Schema.Types.ObjectId,
 ref: "user"
             },
-      title: { String,
-        required: [true, "Job title is required "]
-
-      }      
+      title: {
+    type: String,
+    required: [true, "Title is required"]
+}    
     },
 
     {
