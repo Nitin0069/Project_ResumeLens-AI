@@ -59,13 +59,15 @@ useEffect(() => {
             if (error.response?.status === 401) {
                 setUser(null);
             } else {
-                console.error("Failed to fetch user:", error);
+                           console.error("Failed to fetch user:", error);
             }
+        } finally {
+            setLoading(false);
         }
     };
 
     getAndSetUser();
-}, [setUser]);
+}, [setUser, setLoading]);     
 
     return {
         user,

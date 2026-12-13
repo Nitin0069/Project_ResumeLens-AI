@@ -1,0 +1,52 @@
+.about-btn {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  padding: 9px 20px;
+  border: 1px solid #49635c;
+  border-radius: 11px;
+  background: #293b3b;
+  color: #c8dfd0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.about-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.about-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid #343e3e;
+  border-radius: 20px;
+  background: #202729;
+  color: #f1f1ed;
+  font-size: 14px;
+  line-height: 1.7;
+
+  a {
+    color: #a6d5bd;
+  }
+}
+
+.about-close {
+  padding: 12px;
+  border: none;
+  border-radius: 11px;
+  background: #b9d8c5;
+  color: #1b3027;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,4 +1,4 @@
-import { getAllInterviewReports, generateInterviewReport, getInterviewReportById } from "../services/interview.api";
+import { getAllInterviewReports, generateInterviewReport, getInterviewReportById, getResumePdfFile } from "../services/interview.api";
 import { useContext } from "react";
 import { InterviewContext } from "../../../interview.context";
 
@@ -52,5 +52,20 @@ export const useInterview = () => {
     }
   };
 
-  return { loading, report, reports, generateReport, getReportById, getReports };
+  const getResumePdf = async (interviewId) => {
+    try {
+      const blob = await getResumePdfFile(interviewId);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "resume.pdf";
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.log(error);
+      alert("Could not download the resume");
+    }
+  };
+
+  return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf };
 };

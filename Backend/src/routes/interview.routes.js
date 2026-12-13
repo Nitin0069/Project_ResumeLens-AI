@@ -20,4 +20,6 @@ interviewRouter.get("/reports/:interviewId", authMiddleware.authUser, interviewC
 
 interviewRouter.get("/",  authMiddleware.authUser, interviewController.getAllInterviewReportsController)
 
-module.exports = interviewRouter 
+interviewRouter.get("/resume/:interviewId", authMiddleware.authUser, interviewController.generateResumePdfController)
+
+module.exports = interviewRouter

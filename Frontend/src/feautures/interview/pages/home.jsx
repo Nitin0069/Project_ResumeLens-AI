@@ -3,6 +3,7 @@ import React, { useState, useRef } from 'react';
 import "../style/home.scss";
 import { useInterview } from '../hooks/useInterview';
 import { useNavigate } from 'react-router';
+import About from './About';
 
 const Home = () => {
 
@@ -43,6 +44,8 @@ const navigate = useNavigate();
 
     return (
   <main className="home">
+   <About />
+
 <section className="interview-container">
 
     <div className="page-heading">

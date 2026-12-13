@@ -100,11 +100,11 @@ The content should be ATS friendly, i.e. it should be easily parsable by ATS sys
  `
 
 const response = await ai.models.generateContent({
- model: "gemini-3-flash-preview",
+ model: "gemini-3.5-flash-lite",
  contents: prompt,
  config: {
   responseMimeType: "application/json",
-  responseSchema: zodToJsonSchema(resumePdfSchema),
+  responseJsonSchema: z.toJSONSchema(resumePdfSchema),
     }
     })
 

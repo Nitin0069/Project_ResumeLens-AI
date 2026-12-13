@@ -21,6 +21,11 @@ export const getInterviewReportById = async (interviewId) => {
   return response.data;
 };
 
+export const getResumePdfFile = async (interviewId) => {
+  const response = await api.get(`/api/interview/resume/${interviewId}`, { responseType: "blob" });
+  return response.data;
+};
+
 export const getAllInterviewReports = async () => {
   const response = await api.get("/api/interview/");
   return response.data;
