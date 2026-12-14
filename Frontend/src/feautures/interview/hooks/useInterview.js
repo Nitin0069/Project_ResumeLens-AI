@@ -17,6 +17,8 @@ export const useInterview = () => {
       return response.interviewReport;
     } catch (error) {
       console.log(error);
+            alert(error.response?.data?.message || error.message);
+
       return null;
     } finally {
       setLoading(false);
@@ -32,6 +34,8 @@ export const useInterview = () => {
       return response.interviewReport;
     } catch (error) {
       console.log(error);
+            alert(error.response?.data?.message || error.message);
+
       return null;
     } finally {
       setLoading(false);

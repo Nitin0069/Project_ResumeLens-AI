@@ -14,13 +14,13 @@ const About = () => {
         <div className="about-overlay" onClick={() => setOpen(false)}>
           <div className="about-card" onClick={(e) => e.stopPropagation()}>
             <h2>About Me</h2>
-            <p>Hi, I am <strong>Nitin</strong>. I made this project.</p>
+            <p>Hi, I am <strong>Nitin </strong>. I made this project.</p>
             <p>
               <strong>ResumeLens AI</strong> helps you prepare for interviews. Upload your
-              resume and a job description to get your match score, interview
-              questions, skill gaps, a preparation plan and a tailored resume.
+              resume and a job description to get your match score interview
+              questions skill gaps a preparation plan and a  resume
             </p>
-            <p><strong>Built with:</strong> React, Node.js, Express, MongoDB and Gemini AI.</p>
+            <p><strong>Built with:</strong> React Node.js Express MongoDB and Gemini AI.</p>
             <a href="https://github.com/Nitin0069" target="_blank" rel="noreferrer">
               My GitHub
             </a>

@@ -14,4 +14,8 @@ app.use(cors({
 
 app.use("/api/auth" , authRoutes)
 app.use("/api/interview" , interviewRouter )
+app.use((err, req, res, next) => {
+    console.log(err)
+    res.status(err.status || 500).json({ message: err.message })
+})
 module.exports = app

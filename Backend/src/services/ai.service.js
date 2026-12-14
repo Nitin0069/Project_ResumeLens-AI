@@ -54,7 +54,6 @@ ${jobDescription}
   const jsonSchema = z.toJSONSchema(interviewReportSchema);
 
   const response = await ai.models.generateContent({
-    model: "gemini-3.5-flash-lite",
     contents: prompt,
     config: {
       responseMimeType: "application/json",
