@@ -1,10 +1,10 @@
 const resume = `
-Ankur Sharma
-Bhopal, India
-ankur.sharma@email.com
+nitin rana
+mohali, India
+nitin.rana@email.com
 +91 9876543210
-LinkedIn: linkedin.com/in/ankursharma
-GitHub: github.com/ankursharma
+LinkedIn: linkedin.com/in/nitin
+GitHub: github.com/nitin
 
 PROFESSIONAL SUMMARY
 MERN Stack Developer with 3+ years of experience building scalable web applica
@@ -28,7 +28,6 @@ TechNova Solutions | Jan 2023 - Present
 - Led migration from monolithic structure to modular s
 
 Full Stack Developer
-CodeWorks Pvt Ltd | July 2021 - Dec 2022
 
 - Developed dynamic UI components using React and Redu
 - Integrated third-party APIs including payment gateway
@@ -51,8 +50,7 @@ Real-time Chat Application
 
 EDUCATION
 Bachelor of Technology in Computer Science
-Rajiv Gandhi Technical University, 2021
-`
+chandigrah universitym`
 
 
 
