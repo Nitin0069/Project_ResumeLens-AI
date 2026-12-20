@@ -29,7 +29,7 @@ if(isUsrerAlreadyExists ) {
         message: "Account already exists with this email addresss or username"
     })
 }
-const hash = await bcrypt.hash(password,5)
+const hash = await bcrypt.hash(password,10)
 const user = await userModel.create({
     username,
     email,
