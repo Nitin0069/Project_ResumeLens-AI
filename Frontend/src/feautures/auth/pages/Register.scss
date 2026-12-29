@@ -1,0 +1,374 @@
+
+.auth-register-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  box-sizing: border-box;
+
+  display: grid;
+  place-items: center;
+
+  padding: 30px 18px;
+
+  background-color: #000;
+
+  background-image:
+    linear-gradient(#1c1c1c 1px, transparent 1px),
+    linear-gradient(90deg, #1c1c1c 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  animation: auth-register-drift 6s linear infinite;
+
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+.auth-register-ring {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 510px;
+
+  padding: 2px;
+  border-radius: 22px;
+
+  overflow: hidden;
+  background: #333;
+}
+
+.auth-register-ring::before {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  inset: -100%;
+
+  background: conic-gradient(
+    transparent 0%,
+    transparent 70%,
+    #fff 85%,
+    transparent 100%
+  );
+
+  animation: auth-register-turn 4s linear infinite;
+}
+
+.auth-register-card {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+
+  padding: 42px;
+
+  border-radius: 20px;
+
+  background: #000;
+  color: #fff;
+}
+
+.auth-register-brand {
+  margin: 0 0 3px;
+
+  color: #fff;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  letter-spacing: -1px;
+}
+
+.auth-register-card h1 {
+  margin: 0 0 7px;
+
+  font-size: 34px;
+  font-weight: 750;
+
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.auth-register-input {
+  width: 100%;
+  box-sizing: border-box;
+
+  background: #000;
+
+  border: 1px solid #555;
+  border-radius: 13px;
+
+  padding: 17px 18px;
+
+  color: #fff;
+
+  font: 16px system-ui;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.auth-register-input::placeholder {
+  color: #777;
+}
+
+.auth-register-input:hover {
+  border-color: #888;
+}
+
+.auth-register-input:focus {
+  border-color: #fff;
+
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.15);
+}
+
+.auth-register-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px #000 inset;
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+}
+
+.auth-register-error {
+  min-height: 5px;
+
+  color: #fff;
+
+  font: 600 14px system-ui;
+}
+
+.auth-register-button {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+
+  background: #fff;
+  color: #000;
+
+  border: none;
+  border-radius: 13px;
+
+  padding: 17px;
+
+  font: 700 17px system-ui;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+
+.auth-register-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 24px rgba(255, 255, 255, 0.25);
+}
+
+.auth-register-button:active {
+  transform: scale(0.98);
+}
+
+.auth-register-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.auth-register-button::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  width: 40px;
+  left: -60px;
+
+  background: rgba(0, 0, 0, 0.15);
+
+  transform: skewX(-20deg);
+
+  transition: left 0.5s;
+}
+
+.auth-register-button:hover::after {
+  left: 110%;
+}
+
+.auth-register-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+
+  transform: none;
+  box-shadow: none;
+}
+
+.auth-register-button-loading::before {
+  content: "";
+
+  display: inline-block;
+
+  width: 14px;
+  height: 14px;
+
+  margin-right: 10px;
+  vertical-align: -2px;
+
+  border: 2px solid #000;
+  border-top-color: transparent;
+
+  border-radius: 50%;
+
+  animation: auth-register-turn 0.7s linear infinite;
+}
+
+.auth-register-footer {
+  margin: 0;
+
+  color: #aaa;
+
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.auth-register-footer a {
+  color: #fff;
+
+  font-weight: 700;
+  text-decoration: none;
+
+  text-underline-offset: 4px;
+
+  transition: opacity 0.2s;
+}
+
+.auth-register-footer a:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+@keyframes auth-register-drift {
+  to {
+    background-position: 40px 40px;
+  }
+}
+
+@keyframes auth-register-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-register-page {
+    padding: 18px 16px;
+  }
+
+  .auth-register-ring {
+    max-width: 480px;
+    border-radius: 19px;
+  }
+
+  .auth-register-card {
+    padding: 25px 22px;
+    gap: 14px;
+
+    border-radius: 17px;
+  }
+
+  .auth-register-brand {
+    font-size: 25px;
+  }
+
+  .auth-register-card h1 {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .auth-register-input {
+    padding: 14px;
+    font-size: 15px;
+
+    border-radius: 11px;
+  }
+
+  .auth-register-button {
+    padding: 14px;
+    font-size: 16px;
+
+    border-radius: 11px;
+  }
+
+  .auth-register-footer {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-register-page {
+    padding: 12px;
+  }
+
+  .auth-register-card {
+    padding: 21px 17px;
+    gap: 12px;
+  }
+
+  .auth-register-brand {
+    font-size: 23px;
+  }
+
+  .auth-register-card h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-height: 650px) and (max-width: 600px) {
+  .auth-register-page {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .auth-register-card {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    gap: 11px;
+  }
+
+  .auth-register-input {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .auth-register-button {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-register-page,
+  .auth-register-ring::before,
+  .auth-register-button-loading::before {
+    animation: none;
+  }
+
+  .auth-register-input,
+  .auth-register-button,
+  .auth-register-footer a {
+    transition: none;
+  }
+}
