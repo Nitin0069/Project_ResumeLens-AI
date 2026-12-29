@@ -20,8 +20,9 @@ function Login() {
 
           <div className="auth-chips">
             <span className="auth-chip">Resume</span>
-            <span className="auth-chip">Job Description</span>
             <span className="auth-chip">Interview</span>
+                        <span className="auth-chip">Job Description</span>
+
           </div>
         </div>
       </div>
