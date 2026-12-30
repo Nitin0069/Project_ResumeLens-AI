@@ -1,12 +1,11 @@
 
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
-import "./Register.scss";
+import "../auth.form.scss";
 
-const Register = () => {
+function Register() {
   const navigate = useNavigate();
-
   const { loading, handleRegister } = useAuth();
 
   const [username, setUsername] = useState("");
@@ -30,7 +29,7 @@ const Register = () => {
       await handleRegister({
         username: cleanUsername,
         email: cleanEmail,
-        password,
+        password
       });
 
       navigate("/");
@@ -43,90 +42,132 @@ const Register = () => {
   };
 
   return (
-    <main className="auth-register-page">
+    <main className="auth-page auth-register-page">
+      <section className="auth-illustration">
+        <div className="auth-paper">
+          <div className="auth-beam"></div>
 
-      <div className="auth-register-ring">
-
-        <form
-          className="auth-register-card"
-          onSubmit={handleSubmit}
-        >
-
-          <h2 className="auth-register-brand">
-            Resume Lens AI
-          </h2>
-
-          <h1>
-            Create your account
-          </h1>
-
-          <input
-            className="auth-register-input"
-            type="text"
-            name="username"
-            placeholder="Username"
-            aria-label="Username"
-            autoComplete="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
-
-          <input
-            className="auth-register-input"
-            type="email"
-            name="email"
-            placeholder="Email address"
-            aria-label="Email address"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <input
-            className="auth-register-input"
-            type="password"
-            name="password"
-            placeholder="Password"
-            aria-label="Password"
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-
-          <div
-            className="auth-register-error"
-            role="alert"
-          >
-            {error}
+          <div className="auth-paper-header">
+            <span>RESUME ANALYSIS</span>
+            <span className="auth-paper-dot"></span>
           </div>
 
-          <button
-            className={`auth-register-button ${
-              loading ? "auth-register-button-loading" : ""
-            }`}
-            type="submit"
-            disabled={loading}
-            aria-busy={loading}
-          >
-            {loading ? "Creating account..." : "Create Account"}
-          </button>
+          <div className="auth-title"></div>
 
-          <p className="auth-register-footer">
-            Already have an account?{" "}
-            <Link to="/login">
-              Login
-            </Link>
+          <div className="auth-line"></div>
+          <div className="auth-line"></div>
+          <div className="auth-line short"></div>
+
+          <div className="auth-paper-divider"></div>
+
+          <div className="auth-paper-section"></div>
+          <div className="auth-line"></div>
+          <div className="auth-line short"></div>
+
+          <div className="auth-chips">
+            <span className="auth-chip">Resume</span>
+            <span className="auth-chip">Interview</span>
+            <span className="auth-chip">Job Description</span>
+          </div>
+        </div>
+
+        <div className="auth-illustration-text">
+          <h2>Your next opportunity starts here.</h2>
+          <p>
+            Build confidence, discover your strengths and
+            prepare smarter with AI.
           </p>
+        </div>
+      </section>
 
-        </form>
+      <section className="auth-register">
+        <div className="auth-ring">
+          <form className="auth-card" onSubmit={handleSubmit}>
+            <h2 className="auth-brand">
+              Resume Lens <span>AI</span>
+            </h2>
 
-      </div>
+            <div className="auth-heading">
+              <h1>Create your account.</h1>
+              <p>Start preparing for your next opportunity.</p>
+            </div>
 
+            <div className="auth-fields">
+              <div className="auth-group">
+                <label htmlFor="username">Username</label>
+                <input
+                  className="auth-input"
+                  id="username"
+                  name="username"
+                  type="text"
+                  placeholder="Enter your username"
+                  autoComplete="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="auth-group">
+                <label htmlFor="register-email">Email address</label>
+                <input
+                  className="auth-input"
+                  id="register-email"
+                  name="email"
+                  type="email"
+                  placeholder="Enter your email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="auth-group">
+                <label htmlFor="register-password">Password</label>
+                <input
+                  className="auth-input"
+                  id="register-password"
+                  name="password"
+                  type="password"
+                  placeholder="Create a password"
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div className="auth-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            <button
+              className="auth-btn"
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? "Creating account..." : "Create Account"}
+              {!loading && <span>→</span>}
+            </button>
+
+            <p className="auth-footer">
+              Already have an account?{" "}
+              <Link to="/login">Sign in</Link>
+            </p>
+
+            <div className="auth-security">
+              <span></span>
+              Secure AI-powered authentication
+            </div>
+          </form>
+        </div>
+      </section>
     </main>
   );
-};
+}
 
 export default Register;

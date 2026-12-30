@@ -1,81 +1,110 @@
 
-import "../auth.form.scss"
-
-
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
+import "../auth.form.scss";
 
 function Login() {
+  const navigate = useNavigate();
+  const { loading, handleLogin } = useAuth();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+
+    try {
+      await handleLogin({
+        email: email.trim(),
+        password
+      });
+
+      navigate("/");
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Invalid email or password. Please try again."
+      );
+    }
+  };
+
   return (
-    <div className="auth-page">
-
-      <div className="auth-side auth-illustration">
-        <div className="auth-paper">
-          <div className="auth-beam"></div>
-
-          <div className="auth-title"></div>
-
-          <div className="auth-line"></div>
-          <div className="auth-line"></div>
-          <div className="auth-line"></div>
-          <div className="auth-line"></div>
-
-          <div className="auth-chips">
-            <span className="auth-chip">Resume</span>
-            <span className="auth-chip">Interview</span>
-                        <span className="auth-chip">Job Description</span>
-
-          </div>
-        </div>
-      </div>
-
-      <div className="auth-side auth-login">
+    <main className="auth-page">
+      <section className="auth-login">
         <div className="auth-ring">
-
-          <form className="auth-card">
-
+          <form className="auth-card" onSubmit={handleSubmit}>
             <h2 className="auth-brand">
-              Resume Lens AI
+              Resume Lens <span>AI</span>
             </h2>
 
-            <h1>
-              Login to your account
-            </h1>
+            <div className="auth-heading">
+              <h1>Welcome back.</h1>
+              <p>Sign in to continue your journey.</p>
+            </div>
 
-            <input
-              className="auth-input"
-              type="email"
-              placeholder="Email address"
-              autoComplete="email"
-              required
-            />
+            <div className="auth-fields">
+              <div className="auth-group">
+                <label htmlFor="email">Email address</label>
+                <input
+                  className="auth-input"
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="Enter your email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
 
-            <input
-              className="auth-input"
-              type="password"
-              placeholder="Password"
-              autoComplete="current-password"
-              required
-            />
+              <div className="auth-group">
+                <label htmlFor="password">Password</label>
+                <input
+                  className="auth-input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
 
-            <div className="auth-error"></div>
+            {error && (
+              <div className="auth-error" role="alert">
+                {error}
+              </div>
+            )}
 
             <button
               className="auth-btn"
               type="submit"
+              disabled={loading}
             >
-              Sign In
+              {loading ? "Signing in..." : "Sign In"}
+              {!loading && <span>→</span>}
             </button>
 
-            <p>
+            <p className="auth-footer">
               Don't have an account?{" "}
-              <a href="/register">Register</a>
+              <Link to="/register">Create account</Link>
             </p>
 
+            <div className="auth-security">
+              <span></span>
+              Secure AI-powered authentication
+            </div>
           </form>
-
         </div>
-      </div>
-
-    </div>
+      </section>
+    </main>
   );
 }
 
